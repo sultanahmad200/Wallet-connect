@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MetaMask Connect</title>
+</head>
+<body>
+    <h1>MetaMask Wallet Connect Demo</h1>
+    <button id="connectWallet">Connect Wallet</button>
+    <p id="walletAddress">Not connected</p>
+
+    <script>
+        const connectButton = document.getElementById("connectWallet");
+        const walletAddress = document.getElementById("walletAddress");
+
+        async function connectWallet() {
+            if (typeof window.ethereum !== "undefined") {
+                try {
+                    // Request account access
+                    const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+                    walletAddress.textContent = "Connected: " + accounts[0];
+                } catch (error) {
+                    console.error("User rejected request:", error);
+                }
+            } else {
+                alert("MetaMask not detected! Install it: https://metamask.io/");
+            }
+        }
+
+        // Event listener for button
+        connectButton.addEventListener("click", connectWallet);
+
+        // Detect account change
+        if (window.ethereum) {
+            window.ethereum.on("accountsChanged", (accounts) => {
+                walletAddress.textContent = accounts.length > 0
+                    ? "Connected: " + accounts[0]
+                    : "Not connected";
+            });
+        }
+    </script>
+</body>
+</html>
